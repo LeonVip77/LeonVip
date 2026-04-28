@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="format-detection" content="telephone=no">
+<meta name="HandheldFriendly" content="true">
+<title>Leon VIP — Эксклюзивный фрибет 500 000 ₽</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+*:focus { outline: none; }
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  background: radial-gradient(ellipse at top, #1a1a1a 0%, #000 70%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 16px 16px 24px;
+  position: relative;
+}
+.top-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, #FFD700, #D4AF37, transparent);
+}
+.header { text-align: center; margin-bottom: 12px; padding-top: 8px; }
+.vip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+.vip-badge svg { width: 12px; height: 12px; }
+.vip-badge span { color: #D4AF37; font-size: 11px; font-weight: 500; letter-spacing: 2px; }
+.brand { font-size: 30px; font-weight: 500; letter-spacing: 5px; color: #FFFFFF; line-height: 1; }
+.tagline { color: rgba(255,255,255,0.5); font-size: 10px; letter-spacing: 3px; margin-top: 4px; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin: 16px 0;
+  perspective: 1500px;
+  -webkit-perspective: 1500px;
+}
+.confetti-area {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+.confetti {
+  position: absolute;
+  width: 8px; height: 14px;
+  pointer-events: none;
+  animation: fall 3s ease-in forwards;
+  will-change: transform, opacity;
+}
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+}
+
+.envelope-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.envelope-screen.hidden {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.gift-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.gift-screen.show {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.6s ease 0.3s, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+  pointer-events: auto;
+}
+
+.gift-card {
+  width: 92%;
+  max-width: 320px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 16px;
+  padding: 22px 18px;
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4), 0 0 80px rgba(212, 175, 55, 0.2);
+}
+.congrats-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 100px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #FFD700;
+  font-weight: 500;
+}
+.label-small { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.6); }
+.label-mid { font-size: 13px; color: rgba(255,255,255,0.85); }
+
+.amount {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  background: linear-gradient(90deg, #B8860B 0%, #FFD700 25%, #FFF8DC 50%, #FFD700 75%, #B8860B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 3s linear infinite, glow 2s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); }
+}
+
+.divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5));
+}
+.divider-line.right {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.5), transparent);
+}
+.divider-text {
+  font-size: 9px;
+  color: rgba(212, 175, 55, 0.8);
+  letter-spacing: 2px;
+}
+
+.receive-btn {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
+  color: #1a1408;
+  text-align: center;
+  padding: 15px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.receive-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.6);
+}
+.promo-line {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+.promo-line span { color: #FFD700; font-weight: 500; letter-spacing: 2px; }
+
+.envelope-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.envelope-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  top: 60px;
+  background: linear-gradient(135deg, #2a1f0a 0%, #1a1408 100%);
+  border: 1.5px solid #D4AF37;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(212, 175, 55, 0.05);
+}
+.envelope-body-content {
+  position: absolute;
+  bottom: 28px;
+  left: 0; right: 0;
+  text-align: center;
+  width: 100%;
+  padding: 0 16px;
+}
+.envelope-body-label { font-size: 10px; letter-spacing: 3px; color: rgba(212, 175, 55, 0.7); margin-bottom: 6px; }
+.envelope-body-title { font-size: 22px; color: #FFD700; font-weight: 500; letter-spacing: 2px; }
+
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 180px;
+  z-index: 2;
+  transform-origin: top center;
+  -webkit-transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.envelope-flap.open {
+  transform: rotateX(-180deg);
+  -webkit-transform: rotateX(-180deg);
+}
+.envelope-flap svg { display: block; width: 100%; height: 100%; }
+
+.seal {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle, #FFD700 0%, #B8860B 60%, #8B6914 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.6);
+  z-index: 3;
+}
+.seal-inner {
+  width: 46px; height: 46px;
+  border: 1.5px solid rgba(0,0,0,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seal-star { width: 22px; height: 22px; }
+
+.action-wrap { text-align: center; margin: 20px 0 12px; min-height: 50px; position: relative; }
+.open-btn {
+  background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
+  color: #1a1408;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  animation: pulseGlow 2s infinite;
+  transition: opacity 0.3s ease, transform 0.15s ease;
+}
+.open-btn.fade { opacity: 0; pointer-events: none; }
+.open-btn:active { transform: scale(0.96); }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+  50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+}
+
+.back-btn {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  color: rgba(212, 175, 55, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+.back-btn.show { opacity: 1; pointer-events: auto; transition: opacity 0.4s ease 0.6s; }
+.back-btn:active { transform: translateX(-50%) scale(0.96); }
+
+.footer-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  padding: 0 12px;
+}
+
+@media (max-width: 360px) {
+  .brand { font-size: 26px; }
+  .amount { font-size: 36px; }
+  .stage { height: 290px; }
+  .envelope-flap { height: 160px; }
+  .seal { top: 115px; width: 50px; height: 50px; }
+  .seal-inner { width: 40px; height: 40px; }
+  .seal-star { width: 18px; height: 18px; }
+}
+@media (min-width: 768px) {
+  .container { padding: 24px 24px 36px; }
+  .stage { height: 380px; }
+  .envelope-flap { height: 220px; }
+  .seal { top: 165px; width: 64px; height: 64px; }
+  .seal-inner { width: 54px; height: 54px; }
+  .seal-star { width: 26px; height: 26px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top-line"></div>
+
+<div class="header">
+  <div class="vip-badge">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#D4AF37"/></svg>
+    <span>VIP CLUB</span>
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#D4AF37"/></svg>
+  </div>
+  <div class="brand">LEON</div>
+  <div class="tagline">PREMIUM BETTING</div>
+</div>
+
+<div class="stage">
+  <div class="confetti-area" id="confettiArea"></div>
+
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-base">
+      <div class="envelope-body">
+        <div class="envelope-body-content">
+          <div class="envelope-body-label">ПЕРСОНАЛЬНО ДЛЯ</div>
+          <div class="envelope-body-title">VIP КЛИЕНТА</div>
+        </div>
+      </div>
+
+      <div class="envelope-flap" id="envelopeFlap">
+        <svg viewBox="0 0 380 180" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3a2a0f"/>
+              <stop offset="100%" stop-color="#1a1408"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 380,0 190,170" fill="url(#flapGrad)" stroke="#D4AF37" stroke-width="1.5"/>
+        </svg>
+        <div class="seal">
+          <div class="seal-inner">
+            <svg class="seal-star" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#2a1f0a"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gift-screen" id="giftScreen">
+    <div class="gift-card">
+      <div style="text-align:center; margin-bottom: 12px;">
+        <div class="congrats-pill">ПОЗДРАВЛЯЕМ!</div>
+      </div>
+      <div style="text-align:center;" class="label-small">ВАМ НАЧИСЛЕН</div>
+      <div style="text-align:center; margin: 4px 0 16px;" class="label-mid">Эксклюзивный фрибет</div>
+      <div style="text-align:center; margin-bottom: 16px;">
+        <div class="amount">500 000 ₽</div>
+      </div>
+      <div class="divider-row">
+        <div class="divider-line"></div>
+        <span class="divider-text">FREEBET</span>
+        <div class="divider-line right"></div>
+      </div>
+      <a href="https://leon.ru" target="_blank" rel="noopener noreferrer" class="receive-btn">ПОЛУЧИТЬ →</a>
+      <div class="promo-line">Промокод: <span>VIP500K</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="action-wrap">
+  <button class="open-btn" id="openBtn">ОТКРЫТЬ КОНВЕРТ</button>
+  <button class="back-btn" id="backBtn">← К КОНВЕРТУ</button>
+</div>
+
+<div class="footer-note">* Фрибет равен сумме первого депозита</div>
+
+</div>
+
+<script>
+(function(){
+  var openBtn = document.getElementById('openBtn');
+  var backBtn = document.getElementById('backBtn');
+  var flap = document.getElementById('envelopeFlap');
+  var envelopeScreen = document.getElementById('envelopeScreen');
+  var giftScreen = document.getElementById('giftScreen');
+  var area = document.getElementById('confettiArea');
+  var opened = false;
+  var colors = ['#D4AF37','#FFD700','#FFF8DC','#B8860B','#FFFFFF'];
+
+  function spawnConfetti(){
+    for (var i = 0; i < 30; i++) {
+      (function(){
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = (Math.random() * 100) + '%';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        c.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+        area.appendChild(c);
+        setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 4500);
+      })();
+    }
+  }
+
+  function openEnvelope(e){
+    if (e) e.preventDefault();
+    if (opened) return;
+    opened = true;
+    flap.classList.add('open');
+    openBtn.classList.add('fade');
+    setTimeout(function(){
+      envelopeScreen.classList.add('hidden');
+      giftScreen.classList.add('show');
+      backBtn.classList.add('show');
+      spawnConfetti();
+    }, 500);
+    if ('vibrate' in navigator) { try { navigator.vibrate(20); } catch(_){} }
+  }
+
+  function closeEnvelope(e){
+    if (e) e.preventDefault();
+    if (!opened) return;
+    opened = false;
+    giftScreen.classList.remove('show');
+    backBtn.classList.remove('show');
+    setTimeout(function(){
+      envelopeScreen.classList.remove('hidden');
+      flap.classList.remove('open');
+      openBtn.classList.remove('fade');
+    }, 300);
+  }
+
+  openBtn.addEventListener('click', openEnvelope, false);
+  backBtn.addEventListener('click', closeEnvelope, false);
+})();
+</script>
+</body>
+</html>
